@@ -1,0 +1,5 @@
+cloud_config.py
+wokwi_a3/secrets.h
+*.log
+.venv/
+__pycache__/

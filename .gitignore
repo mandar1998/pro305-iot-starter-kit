@@ -1,0 +1,8 @@
+my_student_id.txt
+gateway.pid
+*.log
+.venv/
+__pycache__/
+report_output/
+greenhouse_export.sql
+.DS_Store
