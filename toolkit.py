@@ -1,7 +1,6 @@
 """PRO305 toolkit: everything for Assessment 2 in one menu.
 
-Start it from Terminal with  bash start_mac.sh  (or start_windows.bat on Windows), or:
-  .venv/bin/python toolkit.py            (Mac)      .venv\\Scripts\\python toolkit.py   (Windows)
+Start it in your codespace terminal with  bash start.sh  (or  .venv/bin/python toolkit.py).
 
 Safe to close and start again at any time: it remembers your student ID, stops any
 gateway left over from last time, and shows your progress so you can pick up where you left off.
@@ -21,7 +20,7 @@ IS_WIN = os.name == "nt"
 try:
     import mysql.connector
 except ImportError:
-    print("The Python libraries are not installed yet. Run the setup first (bash setup_mac.sh, or setup_windows.bat on Windows).")
+    print("The Python libraries are not installed yet. Run the setup first:  bash .devcontainer/setup.sh")
     sys.exit(1)
 
 
@@ -54,8 +53,7 @@ def check_database():
     except mysql.connector.Error as e:
         print("\n✗ Can't use the database.")
         if e.errno == 2003:
-            print("  MySQL is not running. Mac: run  brew services start mysql   Windows: start the MySQL service"
-                  " (Services app → MySQL → Start).")
+            print("  The database is not running. Run:  sudo service mariadb start   (start.sh does this for you).")
         elif e.errno in (1045, 1049, 1146):
             print("  The greenhouse database is not set up. Run the setup again (it is safe to repeat).")
         else:

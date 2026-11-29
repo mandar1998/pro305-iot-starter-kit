@@ -1,17 +1,17 @@
 # PRO305 Simulation Starter Kit (Smart Greenhouse)
 
 > **Getting your own copy:** on GitHub, click **Use this template → Create a new repository**,
-> set it to **Private**, then clone or download it. Don't fork it: forks of a public repository are
+> set it to **Private**, then open it in a codespace (section 2). Don't fork it: forks of a public repository are
 > public, so others could see your assignment. Never commit passwords; `.gitignore` already keeps
 > your settings, logs and exports out of Git.
 
 
-This kit replaces the physical Raspberry Pi / Arduino kit for online students.
-The ESP32 sensor node runs in **Wokwi**, a free simulator in the browser. Your laptop
-plays the role of the Raspberry Pi: it runs the Python gateway and the MySQL database.
+No hardware and nothing to install on your laptop. Everything runs in your browser:
+the ESP32 sensor node runs in **Wokwi** (a free simulator), and a **GitHub Codespace** plays the
+role of the Raspberry Pi: it runs the Python gateway and the MySQL database (MariaDB).
 
 ```
-[Wokwi ESP32 node] --MQTT--> [public broker] --MQTT--> [laptop gateway.py] --> [MySQL]
+[Wokwi ESP32 node] --MQTT--> [public broker] --MQTT--> [codespace gateway.py] --> [MySQL]
  DHT22, LDR, PIR, soil dial       broker.hivemq.com          (the "Raspberry Pi")
  fan relay, pump LED, buzzer, vent servo
 ```
@@ -44,29 +44,31 @@ Skip to step 6.
 Check that every wire in the picture is connected. If a part is not wired, drag a wire from
 its pin to the ESP32 pin named in `diagram.json`.
 
-## 2. Set up your laptop (once, about 15 minutes)
+## 2. Create your codespace (once, about 5 minutes)
 
-Open **Terminal** (Mac) or **Command Prompt** (Windows) and go to the kit folder:
-```
-cd ~/Downloads/PRO305_Simulation_Starter_Kit                 (Mac)
-cd %USERPROFILE%\Downloads\PRO305_Simulation_Starter_Kit    (Windows)
-```
+1. Sign in to **github.com** (the same account you used in your last subject is fine).
+2. Open the PRO305 starter repository (link on OpenLearning) and click **Use this template → Create a new repository**.
+   Make it **Private**.
+3. In your new repository click **Code → Codespaces → Create codespace on main**.
+4. Wait while it sets up (about 3 minutes the first time). The terminal at the bottom ends with
+   `✓ Setup finished`. The database and Python libraries are now installed for you.
 
-**Mac:** run `bash setup_mac.sh`. It installs MySQL, creates the database and installs the Python
-libraries. If you need Homebrew first, it tells you how.
+Codespaces is free for personal GitHub accounts (60 hours a month on the default machine), which is far
+more than this subject needs. When you finish a session, close the tab; the codespace stops by itself.
 
-**Windows:** first install **Python 3** (python.org, tick "Add Python to PATH") and **MySQL Community
-Server** (dev.mysql.com, remember the root password). Then run `setup_windows.bat`.
+## Your two required changes for Assessment 2
 
-The setup is safe to run again if anything went wrong.
+1. **Node (`sketch.ino` in Wokwi):** change `FAN_ON_TEMP` / `FAN_OFF_TEMP` (30 / 27 °C) and `SOIL_DRY` / `SOIL_WET`
+   (30 / 45 %) to values that suit a seedling crop you choose. Justify them with a source.
+2. **Gateway (`gateway.py`):** tighten the `valid()` check to a realistic range for your greenhouse
+   (for example, reject temperatures below 0 °C or above 50 °C). Test it by setting the DHT22 in Wokwi outside your range.
 
 ## 3. Every time you work on it
 
 1. Press **Play** in Wokwi.
-2. In Terminal / Command Prompt, in the kit folder, run:
+2. Open your codespace (github.com → your repository → **Code → Codespaces**) and in the terminal run:
 ```
-bash start_mac.sh        (Mac)
-start_windows.bat        (Windows)
+bash start.sh
 ```
 
 The first time, it asks for your student ID (the same as `STUDENT_ID` in your Wokwi sketch) and remembers it.
@@ -94,7 +96,10 @@ If something goes wrong, the toolkit says what to do. Details of the gateway's c
 
 (Advanced: `gateway.py`, `send_command.py` and `generate_history.py` can also be run on their own.
 If you ran `gateway.py` yourself and readings stop or it keeps printing "connected", stop the old copy with
-`pkill -f gateway.py` on Mac, or close its window on Windows.)
+`pkill -f gateway.py`.)
+
+If anything goes wrong with the setup, run `bash .devcontainer/setup.sh` again (it is safe to repeat).
+If you are still stuck, email your lecturer.
 
 ## 4. Assessment 3: taking it to the cloud
 
@@ -102,10 +107,8 @@ The ready-made cloud version is in the `a3` folder: start with `a3/README_A3.md`
 
 Assessment 3 builds on this system:
 
-- Each student's A2 node is one node. The pair adds a **third node**: copy the Wokwi project
-  and change it (e.g. a second greenhouse zone, or a water tank level sensor).
-- Use a **cloud MQTT broker with a login**: HiveMQ Cloud has a free tier. Use a dashboard on
-  **Blynk's free plan**. AWS IoT Core is optional, and no one needs a credit card.
+- Each student's A2 node becomes one zone (`zone-a` and `zone-b`) of the pair's system.
+- Use a **cloud MQTT broker with a login**: HiveMQ Cloud has a free tier. Use the web dashboard in the `a3` folder (or Blynk's free plan). AWS IoT Core is optional, and no one needs a credit card.
 - Add authentication, a Last Will message and a QoS choice for each topic.
 - Record a 5-minute screen recording of the working system for the demonstration.
 
@@ -114,10 +117,8 @@ or personal data through it.
 
 ## Where these commands come from (official docs)
 
-- Python virtual environments (`python3 -m venv`, `source .venv/bin/activate`): https://docs.python.org/3/library/venv.html
-- Installing packages with pip (`python3 -m pip install`): https://packaging.python.org/en/latest/tutorials/installing-packages/
-- MySQL command-line client (`mysql -u root < schema.sql`, `mysql -e "..."`): https://dev.mysql.com/doc/refman/8.0/en/mysql.html
+- GitHub Codespaces: https://docs.github.com/en/codespaces
+- MariaDB (MySQL-compatible) command-line client: https://mariadb.com/kb/en/mariadb-command-line-client/
 - MySQL from Python (mysql-connector-python): https://dev.mysql.com/doc/connector-python/en/
 - MQTT from Python (paho-mqtt): https://eclipse.dev/paho/files/paho.mqtt.python/html/
 - Wokwi ESP32 simulator and Wi-Fi: https://docs.wokwi.com
-- Homebrew on Mac (`brew install mysql`): https://brew.sh

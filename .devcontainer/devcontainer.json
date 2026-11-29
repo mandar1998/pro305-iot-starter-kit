@@ -1,0 +1,10 @@
+{
+  "name": "PRO305 IoT Starter",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "sudo service mariadb start || true",
+  "forwardPorts": [5000],
+  "portsAttributes": { "5000": { "label": "A3 dashboard", "onAutoForward": "openBrowser" } },
+  "customizations": { "vscode": { "extensions": ["ms-python.python"] } }
+}
