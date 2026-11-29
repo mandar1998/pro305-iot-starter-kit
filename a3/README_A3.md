@@ -29,8 +29,8 @@ and history and lets you control the fans and pumps remotely.
 4. Press Play. The Serial Monitor should say `[WiFi] OK`, then `[MQTT] OK - connected with TLS`, then show a reading every 10 seconds.
    `rc=4` or `rc=5` means the login in `secrets.h` is wrong. For other messages see "If the node won't connect" in the main README.
 
-Required change 1: give zone-b different soil thresholds (SOIL_DRY and SOIL_WET) from zone-a, for a crop
-that needs more or less water. Required change 2 is in the gateway: see section 3.
+Required change 1: grow a different plant in zone-b and set its fan temperatures (FAN_ON_TEMP and
+FAN_OFF_TEMP) to match, from a growing guide you cite. Required change 2 is in the gateway: see section 3.
 
 ## 3. Run the gateway and dashboard in your codespace (10 minutes)
 
@@ -80,7 +80,7 @@ Say which data is live and which is generated.
 
 | Requirement in the brief | In the starter | Your work |
 |---|---|---|
-| 2 nodes, 4 sensor types, 2 actuators | Yes (one node each) | Change zone-b's soil thresholds and justify them |
+| 2 nodes, 4 sensor types, 2 actuators | Yes (one node each) | Set zone-b's fan temperatures for its plant |
 | MQTT topic hierarchy, QoS, Last Will, authentication | Yes | Explain and justify the design |
 | Encrypted connections (TLS) | Yes (devices skip the certificate check) | Improve it: load the CA certificate on the device |
 | Cloud messaging | HiveMQ Cloud | Explain why you chose it, and its limits |

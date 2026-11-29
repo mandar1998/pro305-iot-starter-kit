@@ -124,11 +124,10 @@ def progress(sid):
                      " ORDER BY e.recorded_at DESC, ABS(TIMESTAMPDIFF(SECOND, r.recorded_at, e.recorded_at)) LIMIT 1",
                      (sid, actuator))
         return rows[0][0] if rows else None
-    fan_at, pump_at = switched_at("fan", "temp_c"), switched_at("pump", "soil_pct")
+    fan_at = switched_at("fan", "temp_c")
     print("\nAssessment 2 required changes:")
-    print("  Change 1 (your thresholds): fan last switched ON at "
-          + (f"{float(fan_at):.1f} °C" if fan_at is not None else "-") + " (starter: 30 °C), pump at "
-          + (f"{int(pump_at)} %" if pump_at is not None else "-") + " (starter: 30 %)")
+    print("  Change 1 (your fan temperatures): fan last switched ON at "
+          + (f"{float(fan_at):.1f} °C" if fan_at is not None else "-") + " (starter: 30 °C)")
     print(f"  {'✓' if rejected else '○'} Change 2: readings rejected by your valid() check ({rejected})"
           + ("" if rejected else "   → after editing valid(), restart, then set the DHT22 outside your range"))
 

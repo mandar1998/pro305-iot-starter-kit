@@ -85,7 +85,7 @@ const int   SOIL_DRY = 30, SOIL_WET = 45;              // pump
 ```
 
 Two numbers per rule (hysteresis) stop the fan and pump from flickering on and off around one value.
-**Assessment 2 change 1** is to set these four numbers for your chosen crop.
+**Assessment 2 change 1** is to set the two fan numbers for your chosen plant.
 
 Check that every wire in the picture is connected. If a part is not wired, drag a wire from
 its pin to the ESP32 pin named in `diagram.json`.
@@ -121,9 +121,9 @@ more than this subject needs. When you finish a session, close the tab; the code
 ## Your two required changes for Assessment 2
 
 1. **Node (`sketch.ino` in Wokwi):** choose one plant the nursery could grow as seedlings (e.g. lettuce,
-   tomato or basil). Look up the temperature and soil moisture it needs in a reliable growing guide
-   (government or university) and cite it in your report. Then change the four numbers to match that plant:
-   `FAN_ON_TEMP` / `FAN_OFF_TEMP` (now 30 / 27 °C) and `SOIL_DRY` / `SOIL_WET` (now 30 / 45 %).
+   tomato or basil). Look up its best air temperature in a reliable growing guide (government or university)
+   and cite it in your report. Then change the two fan numbers to match: `FAN_ON_TEMP` / `FAN_OFF_TEMP`
+   (now 30 / 27 °C). Leave the pump thresholds as they are.
 2. **Gateway (`gateway.py`):** tighten the `valid()` check to a realistic range for your greenhouse
    (for example, reject temperatures below 0 °C or above 50 °C). Then:
    - restart with `bash start.sh` (the gateway only reads `gateway.py` when it starts),
@@ -131,8 +131,8 @@ more than this subject needs. When you finish a session, close the tab; the code
    - check: the toolkit checklist shows **✓ Change 2: readings rejected by your valid() check**, or run
      `grep rejected gateway.log` to see each rejected reading.
 
-**How do I know change 1 works?** The checklist shows the temperature and soil level at which the fan and
-pump last switched ON. After your change these should be your new values, not the starter 30 °C and 30 %.
+**How do I know change 1 works?** The checklist shows the temperature at which the fan last switched ON.
+After your change this should be near your new `FAN_ON_TEMP`, not the starter 30 °C.
 
 ## 3. Every time you work on it
 
