@@ -110,6 +110,28 @@ def progress(sid):
     for done, text, hint in steps:
         print(f"  {'✓' if done else '○'} {text}" + ("" if done else f"   → {hint}"))
 
+    # ---- Assessment 2 required changes ----
+    rejected = 0
+    try:
+        with open(os.path.join(HERE, "gateway.log"), errors="ignore") as f:
+            rejected = sum("rejected out-of-range" in line for line in f)
+    except OSError:
+        pass
+    def switched_at(actuator, column):
+        rows = query("SELECT r." + column + " FROM actuator_event e JOIN reading r ON r.node_id=e.node_id"
+                     " AND NOT r.simulated AND ABS(TIMESTAMPDIFF(SECOND, r.recorded_at, e.recorded_at)) <= 6"
+                     " WHERE e.node_id=%s AND NOT e.simulated AND e.actuator=%s AND e.state='ON' AND e.reason<>'manual'"
+                     " ORDER BY e.recorded_at DESC, ABS(TIMESTAMPDIFF(SECOND, r.recorded_at, e.recorded_at)) LIMIT 1",
+                     (sid, actuator))
+        return rows[0][0] if rows else None
+    fan_at, pump_at = switched_at("fan", "temp_c"), switched_at("pump", "soil_pct")
+    print("\nAssessment 2 required changes:")
+    print("  Change 1 (your thresholds): fan last switched ON at "
+          + (f"{float(fan_at):.1f} °C" if fan_at is not None else "-") + " (starter: 30 °C), pump at "
+          + (f"{int(pump_at)} %" if pump_at is not None else "-") + " (starter: 30 %)")
+    print(f"  {'✓' if rejected else '○'} Change 2: readings rejected by your valid() check ({rejected})"
+          + ("" if rejected else "   → after editing valid(), restart, then set the DHT22 outside your range"))
+
 
 # ---------- menu actions ----------
 def status(sid):
