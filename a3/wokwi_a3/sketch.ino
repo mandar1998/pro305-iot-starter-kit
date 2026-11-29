@@ -106,6 +106,8 @@ void setup() {
   // loading the broker's CA certificate instead is a good security improvement for your report.
   net.setInsecure();
   mqtt.setServer(MQTT_HOST, 8883);
+  mqtt.setKeepAlive(60);      // tolerate a slowed-down simulation (e.g. Wokwi tab in the background)
+  mqtt.setSocketTimeout(30);
   mqtt.setBufferSize(512);
   mqtt.setCallback(onCommand);
   connectAll();

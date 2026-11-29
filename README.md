@@ -87,7 +87,9 @@ The Serial Monitor tells you which step is stuck:
 | `[MQTT] Connection lost` | The connection dropped | It reconnects by itself |
 | `[MQTT] OK - connected` then a JSON line every 5 s | Everything works | |
 
-Keep the Wokwi tab in front (browsers slow down background tabs) and run only one simulation at a time.
+Keep the Wokwi tab visible: browsers slow down background tabs, and the speed shown next to the timer
+(e.g. 73 %) drops. Put Wokwi and your codespace **side by side in two windows** rather than in two tabs
+of one window. An occasional `Connection lost` that reconnects by itself is normal. Run only one simulation at a time.
 If it still won't connect after 15 minutes, email your lecturer.
 
 ## 2. Create your codespace (once, about 5 minutes)

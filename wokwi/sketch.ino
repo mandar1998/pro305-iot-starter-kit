@@ -115,6 +115,8 @@ void setup() {
   topicEvent = String("aiat/pro305/") + STUDENT_ID + "/greenhouse/event";
   topicCmd   = String("aiat/pro305/") + STUDENT_ID + "/greenhouse/cmd";
   mqtt.setServer(BROKER, PORT); mqtt.setCallback(onCommand);
+  mqtt.setKeepAlive(60);      // tolerate a slowed-down simulation (e.g. Wokwi tab in the background)
+  mqtt.setSocketTimeout(30);
   connectAll();
 }
 
