@@ -120,8 +120,10 @@ more than this subject needs. When you finish a session, close the tab; the code
 
 ## Your two required changes for Assessment 2
 
-1. **Node (`sketch.ino` in Wokwi):** change `FAN_ON_TEMP` / `FAN_OFF_TEMP` (30 / 27 °C) and `SOIL_DRY` / `SOIL_WET`
-   (30 / 45 %) to values that suit a seedling crop you choose. Justify them with a source.
+1. **Node (`sketch.ino` in Wokwi):** choose one plant the nursery could grow as seedlings (e.g. lettuce,
+   tomato or basil). Look up the temperature and soil moisture it needs in a reliable growing guide
+   (government or university) and cite it in your report. Then change the four numbers to match that plant:
+   `FAN_ON_TEMP` / `FAN_OFF_TEMP` (now 30 / 27 °C) and `SOIL_DRY` / `SOIL_WET` (now 30 / 45 %).
 2. **Gateway (`gateway.py`):** tighten the `valid()` check to a realistic range for your greenhouse
    (for example, reject temperatures below 0 °C or above 50 °C). Then:
    - restart with `bash start.sh` (the gateway only reads `gateway.py` when it starts),
