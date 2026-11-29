@@ -56,12 +56,53 @@ void onCommand(char* topic, byte* payload, unsigned int len) {
   }
 }
 
+// ---- connection with clear status messages (read these in the Serial Monitor) ----
+const char* mqttReason(int rc) {
+  switch (rc) {
+    case -4: return "broker did not answer in time (keepalive timeout)";
+    case -3: return "connection to the broker was lost";
+    case -2: return "could not reach the broker (network or broker busy)";
+    case -1: return "disconnected";
+    case  1: return "broker refused: wrong MQTT protocol version";
+    case  2: return "broker refused: client ID rejected";
+    case  3: return "broker unavailable";
+    case  4: return "broker refused: wrong username or password";
+    case  5: return "broker refused: not authorised";
+    default: return "unknown";
+  }
+}
+
+void connectWiFi() {
+  if (WiFi.status() == WL_CONNECTED) return;
+  int attempt = 1;
+  while (WiFi.status() != WL_CONNECTED) {
+    Serial.printf("[WiFi] Step 1/2: connecting to Wokwi-GUEST (attempt %d)", attempt);
+    WiFi.disconnect(); WiFi.begin("Wokwi-GUEST", "", 6);       // Wokwi's simulated Wi-Fi
+    unsigned long start = millis();
+    while (WiFi.status() != WL_CONNECTED && millis() - start < 10000) { delay(500); Serial.print("."); }
+    if (WiFi.status() == WL_CONNECTED) break;
+    Serial.println("\n[WiFi] FAILED after 10 s - Wokwi's network is busy. Retrying...");
+    if (++attempt > 6) Serial.println("[WiFi] Still failing: press Stop, wait 30 s, press Play. If it keeps failing, try again later.");
+  }
+  Serial.print("\n[WiFi] OK - connected, IP "); Serial.println(WiFi.localIP());
+}
+
 void connectAll() {
-  while (WiFi.status() != WL_CONNECTED) { delay(250); Serial.print("."); }
+  connectWiFi();
+  int attempt = 1;
   while (!mqtt.connected()) {
+    if (WiFi.status() != WL_CONNECTED) { Serial.println("[WiFi] Lost Wi-Fi"); connectWiFi(); }
+    Serial.printf("[MQTT] Step 2/2: connecting to %s:%d (attempt %d)...\n", BROKER, PORT, attempt);
     String id = String("pro305-") + STUDENT_ID + "-" + String(random(10000));
-    if (mqtt.connect(id.c_str())) { mqtt.subscribe(topicCmd.c_str()); Serial.println("\nMQTT connected"); }
-    else { Serial.print("MQTT failed, rc="); Serial.println(mqtt.state()); delay(2000); }
+    if (mqtt.connect(id.c_str())) {
+      mqtt.subscribe(topicCmd.c_str());
+      Serial.println("[MQTT] OK - connected. Sending a reading every 5 s:");
+    } else {
+      int rc = mqtt.state();
+      Serial.printf("[MQTT] FAILED rc=%d: %s. Retrying in 5 s...\n", rc, mqttReason(rc));
+      if (++attempt > 6) Serial.println("[MQTT] Still failing: press Stop, wait 30 s, press Play. If it keeps failing, email your lecturer.");
+      delay(5000);
+    }
   }
 }
 
@@ -73,13 +114,12 @@ void setup() {
   topicData  = String("aiat/pro305/") + STUDENT_ID + "/greenhouse/data";
   topicEvent = String("aiat/pro305/") + STUDENT_ID + "/greenhouse/event";
   topicCmd   = String("aiat/pro305/") + STUDENT_ID + "/greenhouse/cmd";
-  WiFi.begin("Wokwi-GUEST", "", 6);          // Wokwi's simulated Wi-Fi
   mqtt.setServer(BROKER, PORT); mqtt.setCallback(onCommand);
   connectAll();
 }
 
 void loop() {
-  if (!mqtt.connected()) connectAll();
+  if (!mqtt.connected()) { Serial.printf("[MQTT] Connection lost: %s\n", mqttReason(mqtt.state())); connectAll(); }
   mqtt.loop();
   if (millis() - lastSend < 5000) return;
   lastSend = millis();
@@ -104,6 +144,6 @@ void loop() {
   d["light"] = light; d["soil"] = soil; d["motion"] = motion;
   d["fan"] = fanOn; d["pump"] = pumpOn;
   char buf[256]; serializeJson(d, buf);
-  mqtt.publish(topicData.c_str(), buf);
+  if (!mqtt.publish(topicData.c_str(), buf)) Serial.print("[MQTT] WARNING not sent: ");
   Serial.println(buf);
 }

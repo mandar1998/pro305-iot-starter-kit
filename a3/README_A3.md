@@ -26,7 +26,8 @@ and history and lets you control the fans and pumps remotely.
 3. Use the small arrow next to the file tabs, choose **New file**, name it `secrets.h`, and paste
    the contents of `wokwi_a3/secrets.example.h`. Fill in the cluster URL, the device login and password, your team ID and a
    **different NODE_ID** for each node (`zone-a` and `zone-b`).
-4. Press Play. The Serial Monitor should say `MQTT (TLS) connected`, then show a reading every 10 seconds.
+4. Press Play. The Serial Monitor should say `[WiFi] OK`, then `[MQTT] OK - connected with TLS`, then show a reading every 10 seconds.
+   `rc=4` or `rc=5` means the login in `secrets.h` is wrong. For other messages see "If the node won't connect" in the main README.
 
 Required change 1: give zone-b different soil thresholds (SOIL_DRY and SOIL_WET) from zone-a, for a crop
 that needs more or less water. Required change 2 is in the gateway: see section 3.

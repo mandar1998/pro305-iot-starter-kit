@@ -44,6 +44,20 @@ Skip to step 6.
 Check that every wire in the picture is connected. If a part is not wired, drag a wire from
 its pin to the ESP32 pin named in `diagram.json`.
 
+### If the node won't connect
+
+The Serial Monitor tells you which step is stuck:
+
+| You see | What it means | What to do |
+|---|---|---|
+| `[WiFi] Step 1/2 ...` with dots, then `FAILED after 10 s` | Wokwi's simulated Wi-Fi is busy | Wait; it retries by itself. After a few tries: **Stop**, wait 30 s, **Play** |
+| `[MQTT] FAILED rc=-2: could not reach the broker` | Wi-Fi works, but the public broker is busy | Wait; it retries every 5 s |
+| `[MQTT] Connection lost` | The connection dropped | It reconnects by itself |
+| `[MQTT] OK - connected` then a JSON line every 5 s | Everything works | |
+
+Keep the Wokwi tab in front (browsers slow down background tabs) and run only one simulation at a time.
+If it still won't connect after 15 minutes, email your lecturer.
+
 ## 2. Create your codespace (once, about 5 minutes)
 
 1. Sign in to **github.com** (the same account you used in your last subject is fine).
