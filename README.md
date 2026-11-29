@@ -36,10 +36,10 @@ Skip to step 6.
    name and click it: `PubSubClient`, `DHT sensor library for ESPx`, `ESP32Servo`, `ArduinoJson`.
 5. In `sketch.ino`, change `STUDENT_ID` to your own student ID.
 6. Press the green **Play** button. The Serial Monitor prints one JSON reading every 5 seconds.
-7. Click the DHT22, the light sensor or the potentiometer while it runs to change the readings.
-   - Above 30 °C: the fan relay switches on and the vent servo opens. Both switch off again below 27 °C.
-   - Soil below 30%: the pump LED turns on. It turns off again above 45%.
-   - When the PIR detects motion, the buzzer sounds.
+7. Click the DHT22, the light sensor, the soil dial or the PIR while it runs to change the readings.
+   This is what should happen:
+
+![What happens when you change each part](docs/what_happens.svg)
 
 Check that every wire in the picture is connected. If a part is not wired, drag a wire from
 its pin to the ESP32 pin named in `diagram.json`.
