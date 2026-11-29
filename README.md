@@ -45,6 +45,34 @@ Skip to step 6.
 
 ![What happens when you change each part](docs/what_happens.svg)
 
+### Part-by-part guide
+
+Every part, how to try it in Wokwi, and the code that uses it (`wokwi/sketch.ino`). Use this when you
+explain your code in your recording and report.
+
+| # | Part | Greenhouse role | ESP32 pin | How to change it in Wokwi | Value sent | Code that uses it |
+|---|---|---|---|---|---|---|
+| 1 | DHT22 | Air temperature and humidity | GPIO 15 | Click it, drag the temperature and humidity sliders | `temp` (°C), `hum` (%) | `dht.getTempAndHumidity()`; fan rule uses `FAN_ON_TEMP` / `FAN_OFF_TEMP` |
+| 2 | Light sensor (LDR module) | Sunlight level | GPIO 34 | Click it, drag the lux slider | `light` 0–100 % | `map(analogRead(PIN_LDR), 0, 4095, 100, 0)` |
+| 3 | Servo | Roof vent | GPIO 13 | Moves by itself with the fan | (in `fan`) | `vent.write(on ? 90 : 0)` in `setFan()` |
+| 4 | Relay module | Fan switch | GPIO 26 | Moves by itself; or send `FAN_ON` / `FAN_OFF` / `AUTO` with the toolkit | `fan` true/false | `digitalWrite(PIN_FAN, on)` in `setFan()` |
+| 5 | ESP32 | The controller | n/a | n/a | Sends all values as JSON every 5 s | `loop()` |
+| 6 | Blue LED + 220 Ω resistor | Water pump | GPIO 25 | Lights by itself; or send `PUMP_ON` / `PUMP_OFF` | `pump` true/false | `digitalWrite(PIN_PUMP, on)` in `setPump()`; rule uses `SOIL_DRY` / `SOIL_WET` |
+| 7 | PIR | Motion (intruder) | GPIO 27 | Click it, then **Simulate motion** | `motion` true/false | `digitalRead(PIN_PIR)` |
+| 8 | Potentiometer | Soil-moisture sensor | GPIO 35 | Turn the knob: left = dry, right = wet | `soil` 0–100 % | `map(analogRead(PIN_SOIL), 0, 4095, 0, 100)` |
+| 9 | Buzzer | Intruder alarm | GPIO 33 | Sounds by itself with the PIR | (in `motion`) | `digitalWrite(PIN_BUZZ, motion)` |
+
+**Sensors** (1, 2, 7, 8) are inputs: you change them. **Actuators** (3, 4, 6, 9) are outputs: the code
+switches them. The control rules are at the top of `sketch.ino`:
+
+```
+const float FAN_ON_TEMP = 30.0, FAN_OFF_TEMP = 27.0;   // fan + vent
+const int   SOIL_DRY = 30, SOIL_WET = 45;              // pump
+```
+
+Two numbers per rule (hysteresis) stop the fan and pump from flickering on and off around one value.
+**Assessment 2 change 1** is to set these four numbers for your chosen crop.
+
 Check that every wire in the picture is connected. If a part is not wired, drag a wire from
 its pin to the ESP32 pin named in `diagram.json`.
 
