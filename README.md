@@ -19,7 +19,7 @@ role of the Raspberry Pi: it runs the Python gateway and the MySQL database (Mar
 ## 1. Run the sensor node (10 minutes)
 
 **Quickest way:** open the ready-made project at
-https://wokwi.com/projects/481902979433725953, then click the arrow next to **Save** and choose
+https://wokwi.com/projects/481995457235884033, then click the arrow next to **Save** and choose
 **Save a copy** (sign in first). Change `STUDENT_ID` in `sketch.ino` and press Play.
 Skip to step 6.
 
