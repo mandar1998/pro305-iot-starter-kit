@@ -111,7 +111,11 @@ more than this subject needs. When you finish a session, close the tab; the code
 
 ## 3. Every time you work on it
 
-1. Press **Play** in Wokwi.
+> **Always start Wokwi first, then the codespace.** The codespace only receives readings while
+> Wokwi is playing. If the checklist says "No new readings yet", Wokwi is not playing.
+
+1. In Wokwi, press **▶ Play** and wait until the Serial Monitor shows `[MQTT] OK - connected`
+   and a JSON line.
 2. Open your codespace (github.com → your repository → **Code → Codespaces**) and in the terminal run:
 ```
 bash start.sh
