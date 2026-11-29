@@ -149,6 +149,9 @@ Progress for A240224:
   ...
 ```
 
+![Reading the toolkit: checklist, refresh with 1, menu](docs/toolkit_checklist.png)
+
+
 Then use the menu:
 
 1. **Check status and progress:** latest readings, fan/pump switches and the checklist.
