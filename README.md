@@ -28,7 +28,7 @@ Skip to step 6.
 **Or build it yourself:**
 
 1. Go to **wokwi.com**, sign in for free, and start a new **ESP32** project.
-2. Open `wokwi/sketch.ino` on your computer, copy all the text, and paste it over
+2. Open `wokwi/sketch.ino` in your codespace (or on GitHub), copy all the text, and paste it over
    everything in Wokwi's `sketch.ino` tab. (Don't use file upload; that is a paid feature.)
 3. Do the same for `diagram.json`: copy the text of `wokwi/diagram.json` and paste it over
    everything in Wokwi's `diagram.json` tab.
