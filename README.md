@@ -36,7 +36,11 @@ Skip to step 6.
    name and click it: `PubSubClient`, `DHT sensor library for ESPx`, `ESP32Servo`, `ArduinoJson`.
 5. In `sketch.ino`, change `STUDENT_ID` to your own student ID.
 6. Press the green **Play** button. The Serial Monitor prints one JSON reading every 5 seconds.
-7. Click the DHT22, the light sensor, the soil dial or the PIR while it runs to change the readings.
+7. Get to know the circuit (zoom out in Wokwi to see all of it):
+
+![The circuit: what each part does](docs/circuit_map.png)
+
+8. Click the DHT22, the light sensor, the soil dial or the PIR while it runs to change the readings.
    This is what should happen:
 
 ![What happens when you change each part](docs/what_happens.svg)
