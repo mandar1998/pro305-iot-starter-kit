@@ -45,6 +45,20 @@ Skip to step 6.
 
 ![What happens when you change each part](docs/what_happens.svg)
 
+### How to test it (and tick off the checklist)
+
+| To test | Do this in Wokwi | You should see |
+|---|---|---|
+| Fan + vent | DHT22 to **25 °C**, wait 5 s, then **32 °C** | `"fan":true`, relay LED on, servo turns 90° |
+| Pump | Soil dial fully **right**, wait 5 s, then fully **left** | `"pump":true`, blue LED on |
+| Buzzer | Click the PIR → **Simulate motion** | `"motion":true`, buzzer sounds |
+
+- **Wait 5 seconds after each change:** a reading is sent every 5 s.
+- **Cross both thresholds:** the fan only changes when the temperature goes from ≤ 27 °C to ≥ 30 °C (and the
+  pump from ≥ 45 % to ≤ 30 %). In between, nothing changes. That is the hysteresis, not a fault.
+- **After a remote command** (`FAN_ON`, `PUMP_OFF`...), the node ignores its sensors until you send **`AUTO`**.
+- In the toolkit, choose **1** to refresh the checklist. You never need to restart it.
+
 ### Part-by-part guide
 
 Every part, how to try it in Wokwi, and the code that uses it (`wokwi/sketch.ino`). Use this when you

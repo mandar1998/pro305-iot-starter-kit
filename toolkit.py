@@ -98,8 +98,8 @@ def progress(sid):
     motion = int(query("SELECT COUNT(*) FROM reading WHERE node_id=%s AND NOT simulated AND motion", (sid,))[0][0])
     steps = [
         (live > 0, f"Live readings from Wokwi saved ({live})", "Press Play in Wokwi and wait 10 seconds"),
-        (any(a == "fan" and r != "manual" for a, r in ev), "Fan switched automatically", "In Wokwi, set the DHT22 above 30 °C"),
-        (any(a == "pump" and r != "manual" for a, r in ev), "Pump switched automatically", "In Wokwi, turn the soil dial right down"),
+        (any(a == "fan" and r != "manual" for a, r in ev), "Fan switched automatically", "In Wokwi, set the DHT22 to 25 °C, wait 5 s, then 32 °C (send AUTO first if you used FAN_ON/OFF)"),
+        (any(a == "pump" and r != "manual" for a, r in ev), "Pump switched automatically", "In Wokwi, turn the soil dial fully right, wait 5 s, then fully left"),
         (motion > 0, "Motion detected (buzzer)", "In Wokwi, click the PIR sensor and press 'Simulate motion'"),
         (any(r == "manual" for a, r in ev), "Remote command sent and carried out", "Menu option 2"),
         (sim > 0, f"24 hours of generated history added ({sim})", "Menu option 3"),
@@ -135,7 +135,7 @@ def command(sid):
     if c.isdigit() and 1 <= int(c) <= len(opts):
         cmd = opts[int(c) - 1].split()[0]
         subprocess.run([PY, os.path.join(HERE, "send_command.py"), sid, cmd])
-        print("Watch the relay/LED in Wokwi." + ("" if cmd == "AUTO" else " Send AUTO when you're done."))
+        print("Watch the relay/LED in Wokwi." + ("" if cmd == "AUTO" else " Send AUTO when you're done: until then the node ignores its sensors."))
 
 
 def history(sid):
