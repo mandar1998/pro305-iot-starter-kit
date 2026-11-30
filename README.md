@@ -96,7 +96,7 @@ The Serial Monitor tells you which step is stuck:
 
 | You see | What it means | What to do |
 |---|---|---|
-| `[WiFi] Step 1/2 ...` with dots, then `FAILED after 10 s` | Wokwi's simulated Wi-Fi is busy | Wait; it retries by itself. After a few tries: **Stop**, wait 30 s, **Play** |
+| `[WiFi] Step 1/2 ...` with dots, then `FAILED after 30 s` | Wokwi's simulated Wi-Fi is busy | Wait; it retries by itself. After a few tries: **Stop**, wait 30 s, **Play** |
 | `[MQTT] FAILED rc=-2: could not reach the broker` | Wi-Fi works, but the public broker is busy | Wait; it retries every 5 s |
 | `[MQTT] Connection lost` | The connection dropped | It reconnects by itself |
 | `[MQTT] OK - connected` then a JSON line every 5 s | Everything works | |

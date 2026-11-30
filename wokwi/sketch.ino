@@ -77,12 +77,13 @@ void connectWiFi() {
   int attempt = 1;
   while (WiFi.status() != WL_CONNECTED) {
     Serial.printf("[WiFi] Step 1/2: connecting to Wokwi-GUEST (attempt %d)", attempt);
-    WiFi.disconnect(); WiFi.begin("Wokwi-GUEST", "", 6);       // Wokwi's simulated Wi-Fi
+    if (attempt > 1) WiFi.disconnect();                      // only reset after a failed try
+    WiFi.begin("Wokwi-GUEST", "", 6);                        // Wokwi's simulated Wi-Fi
     unsigned long start = millis();
-    while (WiFi.status() != WL_CONNECTED && millis() - start < 10000) { delay(500); Serial.print("."); }
+    while (WiFi.status() != WL_CONNECTED && millis() - start < 30000) { delay(500); Serial.print("."); }
     if (WiFi.status() == WL_CONNECTED) break;
-    Serial.println("\n[WiFi] FAILED after 10 s - Wokwi's network is busy. Retrying...");
-    if (++attempt > 6) Serial.println("[WiFi] Still failing: press Stop, wait 30 s, press Play. If it keeps failing, try again later.");
+    Serial.println("\n[WiFi] FAILED after 30 s - Wokwi's network is busy. Retrying...");
+    if (++attempt > 3) Serial.println("[WiFi] Still failing: press Stop, wait 30 s, press Play. If it keeps failing, try again later.");
   }
   Serial.print("\n[WiFi] OK - connected, IP "); Serial.println(WiFi.localIP());
 }
