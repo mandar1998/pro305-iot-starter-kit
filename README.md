@@ -23,8 +23,6 @@ https://wokwi.com/projects/481995457235884033, then click the arrow next to **Sa
 **Save a copy** (sign in first). Change `STUDENT_ID` in `sketch.ino` and press Play.
 Skip to step 6.
 
-![The node running in Wokwi](wokwi_running.png)
-
 **Or build it yourself:**
 
 1. Go to **wokwi.com**, sign in for free, and start a new **ESP32** project.
