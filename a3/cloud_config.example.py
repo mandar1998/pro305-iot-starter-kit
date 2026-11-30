@@ -1,7 +1,7 @@
 # Copy this file to cloud_config.py and fill it in. cloud_config.py is in .gitignore.
-MQTT_HOST = "xxxxxxxx.s1.eu.hivemq.cloud"
+MQTT_HOST = "xxxxxxxx.ala.asia-southeast1.emqxsl.com"   # your EMQX deployment address
 MQTT_PORT = 8883
-MQTT_USER = "team-gateway"          # a separate HiveMQ Cloud login from the devices
+MQTT_USER = "team-gateway"          # a separate EMQX login from the devices
 MQTT_PASS = "ChangeThisPassword2"
 TEAM_ID = "team1"
 DB = dict(host="localhost", user="gateway", password="ChangeMe123!", database="greenhouse")

@@ -1,23 +1,29 @@
 # PRO305 Assessment 3: Cloud Starter (builds on A2)
 
 A3 takes your A2 greenhouse into the cloud. Each student's A2 node becomes one zone of the pair's
-system (`zone-a` and `zone-b`). Both nodes talk to a cloud MQTT broker (HiveMQ Cloud, free, no credit
+system (`zone-a` and `zone-b`). Both nodes talk to a cloud MQTT broker (EMQX Cloud Serverless, free, no credit
 card). The gateway stores everything in MySQL, raises alerts, and a web dashboard shows live values
 and history and lets you control the fans and pumps remotely.
 
 ```
 [Wokwi node zone-a] \                                  /-> [cloud_gateway.py] -> MySQL (readings, events,
-                     >-- TLS + login --> [HiveMQ Cloud]                            status, alerts)
+                     >-- TLS + login --> [EMQX Cloud  ]                            status, alerts)
 [Wokwi node zone-b] /      MQTT                       \<- [dashboard.py] <- you, in the browser
 ```
 
 ## 1. Create the cloud broker (10 minutes, once per pair)
 
-1. Sign up at **hivemq.com** and create a free **HiveMQ Cloud Serverless** cluster.
-2. Copy the cluster URL (it looks like `xxxxxxxx.s1.eu.hivemq.cloud`). The secure port is **8883**.
-3. Under **Access Management**, create two logins: one for the devices (`team-device`) and one for
-   the gateway (`team-gateway`). Use strong passwords. Two logins means you can revoke one without
-   breaking the other. Mention this in your security section.
+1. Go to **emqx.com**, choose **EMQX Cloud**, and sign up (free, no credit card).
+2. Create a new deployment and choose **Serverless**. Pick the region closest to you
+   (e.g. **Singapore / ap-southeast-1**). **Leave the spend limit at 0**: the free quota (1 million
+   session minutes a month) is far more than a pair needs, and with a limit of 0 you can never be charged.
+3. When it says **Running**, open the deployment's **Overview** and copy the **Address**
+   (it looks like `xxxxxxxx.ala.asia-southeast1.emqxsl.com`). The secure **MQTT over TLS** port is **8883**.
+4. Go to **Access Control → Authentication** and add two logins: one for the devices (`team-device`) and
+   one for the gateway (`team-gateway`), each with its own strong password. Two logins means you can revoke
+   one without breaking the other. Mention this in your security section.
+
+Never put these passwords in GitHub: they go only in `secrets.h` (Wokwi) and `cloud_config.py` (codespace).
 
 ## 2. Set up each node in Wokwi (10 minutes per node)
 
@@ -83,7 +89,7 @@ Say which data is live and which is generated.
 | 2 nodes, 4 sensor types, 2 actuators | Yes (one node each) | Set zone-b's fan temperatures for its plant |
 | MQTT topic hierarchy, QoS, Last Will, authentication | Yes | Explain and justify the design |
 | Encrypted connections (TLS) | Yes (devices skip the certificate check) | Improve it: load the CA certificate on the device |
-| Cloud messaging | HiveMQ Cloud | Explain why you chose it, and its limits |
+| Cloud messaging | EMQX Cloud Serverless | Explain why you chose it, and its limits |
 | Data storage, dashboard, remote control, alert | Yes (MySQL and dashboard in your codespace) | Optional extension: host the dashboard or data in the cloud |
 | Secrets kept out of the repository | `.gitignore` provided | Check that no passwords are in your commits |
 | Data analysis, design, testing, reports | No | All of this is yours |

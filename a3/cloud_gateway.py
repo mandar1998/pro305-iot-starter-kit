@@ -1,6 +1,6 @@
 """PRO305 A3 starter: cloud gateway.
 
-Subscribes to every node in the team on HiveMQ Cloud (TLS + login), stores
+Subscribes to every node in the team on EMQX Cloud Serverless (TLS + login), stores
 readings, actuator events and online/offline status in MySQL, and raises
 alerts (stored, and published to aiat/pro305/<team>/alerts).
 

@@ -186,7 +186,7 @@ The ready-made cloud version is in the `a3` folder: start with `a3/README_A3.md`
 Assessment 3 builds on this system:
 
 - Each student's A2 node becomes one zone (`zone-a` and `zone-b`) of the pair's system.
-- Use a **cloud MQTT broker with a login**: HiveMQ Cloud has a free tier. Use the web dashboard in the `a3` folder (or Blynk's free plan). AWS IoT Core is optional, and no one needs a credit card.
+- Use a **cloud MQTT broker with a login**: EMQX Cloud Serverless is free (no credit card). Use the web dashboard in the `a3` folder (or Blynk's free plan). AWS IoT Core is optional, and no one needs a credit card.
 - Add authentication, a Last Will message and a QoS choice for each topic.
 - Record a 5-minute screen recording of the working system for the demonstration.
 

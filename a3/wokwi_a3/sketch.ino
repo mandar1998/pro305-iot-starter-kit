@@ -1,5 +1,5 @@
 // PRO305 A3 starter: cloud-connected greenhouse node (ESP32 in Wokwi)
-// Same sensors/actuators as A2, plus: TLS + username/password to HiveMQ Cloud,
+// Same sensors/actuators as A2, plus: TLS + username/password to EMQX Cloud,
 // Last Will ("offline"), retained status, topic hierarchy, QoS 1 for commands.
 
 #include <WiFi.h>
@@ -88,7 +88,7 @@ void connectAll() {
     } else {
       int rc = mqtt.state();
       Serial.printf("[MQTT] FAILED rc=%d: %s. Retrying in 5 s...\n", rc, mqttReason(rc));
-      if (rc == 4 || rc == 5) Serial.println("[MQTT] Check MQTT_USER and MQTT_PASS in secrets.h match the device login in HiveMQ Cloud.");
+      if (rc == 4 || rc == 5) Serial.println("[MQTT] Check MQTT_USER and MQTT_PASS in secrets.h match the device login in EMQX (Access Control > Authentication).");
       if (++attempt > 6) Serial.println("[MQTT] Still failing: press Stop, wait 30 s, press Play. If it keeps failing, email your lecturer.");
       delay(5000);
     }
