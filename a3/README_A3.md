@@ -1,7 +1,7 @@
 # PRO305 Assessment 3: Cloud Starter (builds on A2)
 
 A3 takes your A2 greenhouse into the cloud. Each student's A2 node becomes one zone of the pair's
-system (`zone-a` and `zone-b`). Both nodes talk to a cloud MQTT broker (EMQX Cloud Serverless, free, no credit
+system (`zone-a` and `zone-b`). Both nodes talk to a cloud MQTT broker (EMQX Cloud Serverless, provided by your lecturer, free, no credit
 card). The gateway stores everything in MySQL, raises alerts, and a web dashboard shows live values
 and history and lets you control the fans and pumps remotely.
 
@@ -11,19 +11,17 @@ and history and lets you control the fans and pumps remotely.
 [Wokwi node zone-b] /      MQTT                       \<- [dashboard.py] <- you, in the browser
 ```
 
-## 1. Create the cloud broker (10 minutes, once per pair)
+## 1. Your cloud broker (provided, nothing to set up)
 
-1. Go to **emqx.com**, choose **EMQX Cloud**, and sign up (free, no credit card).
-2. Create a new deployment and choose **Serverless**. Pick the region closest to you
-   (e.g. **Singapore / ap-southeast-1**). **Leave the spend limit at 0**: the free quota (1 million
-   session minutes a month) is far more than a pair needs, and with a limit of 0 you can never be charged.
-3. When it says **Running**, open the deployment's **Overview** and copy the **Address**
-   (it looks like `xxxxxxxx.ala.asia-southeast1.emqxsl.com`). The secure **MQTT over TLS** port is **8883**.
-4. Go to **Access Control → Authentication** and add two logins: one for the devices (`team-device`) and
-   one for the gateway (`team-gateway`), each with its own strong password. Two logins means you can revoke
-   one without breaking the other. Mention this in your security section.
+Your lecturer runs one EMQX Cloud broker for the class and emails your pair:
 
+- the broker **address** (it looks like `xxxxxxxx.ala.asia-southeast1.emqxsl.com`), port **8883** (MQTT over TLS)
+- your **team ID** (e.g. `pair1`)
+- two logins: one for your devices (e.g. `pair1-device`) and one for your gateway (e.g. `pair1-gateway`)
+
+Two separate logins means one can be revoked without breaking the other: explain this in your security section.
 Never put these passwords in GitHub: they go only in `secrets.h` (Wokwi) and `cloud_config.py` (codespace).
+If you have not received them, email your lecturer.
 
 ## 2. Set up each node in Wokwi (10 minutes per node)
 
